@@ -1,62 +1,188 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400"></a></p>
+# SmallBlog
 
-<p align="center">
-<a href="https://travis-ci.org/laravel/framework"><img src="https://travis-ci.org/laravel/framework.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+SmallBlog is a Laravel blog application where users can register, log in, create posts, view posts, delete their own posts, and like posts. The application uses Laravel, Blade templates, Tailwind CSS, and MySQL.
 
-## About Laravel
+## Features
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- User registration and authentication
+- Create and delete posts
+- View a paginated post feed and individual posts
+- Like and unlike posts
+- Simple dashboard and user post profiles
+- Email notification to a post author when a post is liked
+- Soft deletion support for likes
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Technology stack
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- PHP 7.3+ or 8.0+; Laravel 8
+- MySQL 8
+- Blade and Tailwind CSS
+- Laravel Mix and JavaScript
+- PHPUnit
+- Docker Compose / Laravel Sail
 
-## Learning Laravel
+## Prerequisites
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+Choose one setup:
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains over 1500 video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### Native setup
 
-## Laravel Sponsors
+- PHP 7.3 or newer
+- Composer
+- Node.js and npm
+- MySQL
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the Laravel [Patreon page](https://patreon.com/taylorotwell).
+Enable the PHP extensions required by Laravel and MySQL, including `pdo_mysql`, `mbstring`, `openssl`, `curl`, and `xml`.
 
-### Premium Partners
+### Docker setup
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Cubet Techno Labs](https://cubettech.com)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[Many](https://www.many.co.uk)**
-- **[Webdock, Fast VPS Hosting](https://www.webdock.io/en)**
-- **[DevSquad](https://devsquad.com)**
-- **[Curotec](https://www.curotec.com/)**
-- **[OP.GG](https://op.gg)**
+- Docker Desktop
+- Docker Compose
 
-## Contributing
+The Docker configuration runs Laravel, MySQL, Redis, and Mailhog.
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## Native setup on Windows
 
-## Code of Conduct
+1. Install dependencies:
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+   ```powershell
+   composer install
+   npm install
+   ```
 
-## Security Vulnerabilities
+2. Create the local environment file:
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+   ```powershell
+   Copy-Item .env.example .env
+   ```
+
+   Configure MySQL in `.env`. For example:
+
+   ```dotenv
+   DB_CONNECTION=mysql
+   DB_HOST=127.0.0.1
+   DB_PORT=3306
+   DB_DATABASE=smallblog
+   DB_USERNAME=root
+   DB_PASSWORD=your-local-database-password
+   ```
+
+3. Generate an application key:
+
+   ```powershell
+   php artisan key:generate
+   ```
+
+4. Create the `smallblog` database in MySQL, then run the migrations:
+
+   ```powershell
+   php artisan migrate
+   ```
+
+5. Build the frontend assets:
+
+   ```powershell
+   npm run dev
+   ```
+
+6. Start the application:
+
+   ```powershell
+   php artisan serve
+   ```
+
+   Open `http://127.0.0.1:8000`.
+
+For automatic frontend rebuilds while developing, run `npm run watch` in a separate terminal.
+
+## Docker setup with Laravel Sail
+
+1. Install PHP dependencies:
+
+   ```powershell
+   composer install
+   ```
+
+2. Create the environment file and configure Docker database settings:
+
+   ```powershell
+   Copy-Item .env.example .env
+   ```
+
+   Set these values in `.env` before starting the containers:
+
+   ```dotenv
+   APP_URL=http://localhost
+   DB_CONNECTION=mysql
+   DB_HOST=mysql
+   DB_PORT=3306
+   DB_DATABASE=smallblog
+   DB_USERNAME=root
+   DB_PASSWORD=choose-a-local-password
+   ```
+
+   `DB_PASSWORD` is used as both the MySQL root password and application database password by `docker-compose.yml`. Keep it local and do not commit the resulting `.env`.
+
+3. Generate the Laravel application key:
+
+   ```powershell
+   php artisan key:generate
+   ```
+
+4. Build and start the containers:
+
+   ```powershell
+   ./vendor/bin/sail up -d
+   ```
+
+5. Run migrations and install/build frontend assets inside or outside the containers:
+
+   ```powershell
+   ./vendor/bin/sail artisan migrate
+   ./vendor/bin/sail npm install
+   ./vendor/bin/sail npm run dev
+   ```
+
+   Open `http://localhost`. Mailhog is available at `http://localhost:8025`.
+
+Stop the containers with:
+
+```powershell
+./vendor/bin/sail down
+```
+
+## Mail
+
+The default `.env.example` is configured for Mailhog. In Docker, Mailhog listens on SMTP port `1025` and its web interface is available on port `8025`. For native local development, change `MAIL_HOST` and other mail settings to your mail provider or leave mail disabled as appropriate.
+
+## Tests
+
+Run the PHPUnit test suite:
+
+```powershell
+php artisan test
+```
+
+Or use PHPUnit directly:
+
+```powershell
+./vendor/bin/phpunit
+```
+
+## Frontend commands
+
+- `npm run dev` - compile development assets once
+- `npm run watch` - rebuild assets when source files change
+- `npm run production` - compile optimized production assets
+
+## Environment and credentials
+
+- Never commit `.env`, `.env.backup`, private keys, API credentials, or database passwords.
+- `.env` is excluded by `.gitignore`.
+- `.env.example` contains placeholders and null values only; add real credentials only in your local `.env`.
+- `APP_KEY`, database passwords, mail credentials, AWS credentials, Pusher credentials, and Redis passwords are read through environment variables.
+- No private keys or hard-coded third-party credential patterns were found in the tracked project files during a credential scan.
 
 ## License
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+This project is based on the Laravel framework and is distributed under the MIT license. Verify the license requirements for any project-specific additions before publishing.
